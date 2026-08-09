@@ -1,0 +1,28 @@
+[package]
+name = "embedded-draw-target"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87"
+authors = ["Gerzain Mata <leftger@gmail.com>"]
+license = "MIT OR Apache-2.0"
+description = "Readback and windowed-present capability traits for embedded-graphics draw targets"
+keywords = ["embedded-graphics", "framebuffer", "embedded", "no_std", "dma"]
+categories = ["embedded", "no-std", "graphics"]
+repository = "https://github.com/leftger/embedded-draw-target"
+homepage = "https://github.com/leftger/embedded-draw-target"
+documentation = "https://docs.rs/embedded-draw-target"
+readme = "README.md"
+
+[features]
+default = ["framebuf"]
+# Blanket `PixelRead` / `WindowedDrawTarget` impls for
+# `embedded_graphics_framebuf::FrameBuf`.
+framebuf = ["dep:embedded-graphics-framebuf"]
+
+[dependencies]
+embedded-graphics-core = "0.4.1"
+embedded-graphics-framebuf = { version = "0.3", optional = true }
+
+[dev-dependencies]
+embedded-graphics = "0.8"
+embedded-graphics-framebuf = "0.3"
