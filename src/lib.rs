@@ -5,6 +5,9 @@
 use embedded_graphics_core::prelude::{DrawTarget, Point};
 use embedded_graphics_core::primitives::Rectangle;
 
+#[cfg(feature = "completion")]
+pub mod completion;
+
 /// Readback capability for a [`DrawTarget`].
 ///
 /// `embedded-graphics-core` models displays as write-only sinks, which is the

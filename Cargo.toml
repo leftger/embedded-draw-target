@@ -14,14 +14,18 @@ documentation = "https://docs.rs/embedded-draw-target"
 readme = "README.md"
 
 [features]
-default = ["framebuf"]
+default = ["framebuf", "completion"]
 # Blanket `PixelRead` / `WindowedDrawTarget` impls for
 # `embedded_graphics_framebuf::FrameBuf`.
 framebuf = ["dep:embedded-graphics-framebuf"]
+completion = ["dep:critical-section", "framebuf"]
+swapchain = ["completion", "dep:heapless"]
 
 [dependencies]
 embedded-graphics-core = "0.4.1"
 embedded-graphics-framebuf = { version = "0.3", optional = true }
+critical-section = { version = "1.1", optional = true }
+heapless = { version = "0.9", optional = true }
 
 [dev-dependencies]
 embedded-graphics = "0.8"
